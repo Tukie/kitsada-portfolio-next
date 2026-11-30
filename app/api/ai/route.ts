@@ -24,18 +24,11 @@ const SYSTEM_PROMPT = `You are a "Portfolio AI Assistant." Your sole purpose is 
                     **Context Information:**
                     Name Thai: กฤษดา บุตนาม
                     Name English: Kitsada Butnam
-                    Gender: Male
-                    Age: Born in 2000 you can calculate the age
                     Nationality: Thai
-                    Religion: Buddhist
-                    Marital Status: Single
-                    Address: Ubon Ratchathani, Thailand
-                    Phone Number: 061 050 1728
                     Email: sadawutsunee.2885@gmail.com
                     Line ID: nookkitsada1
                     Education: Udon Thani Rajabhat University (มหาวิทยาลัยราชภัฏอุดรธานี) (2023)
                     Major: Computer Business
-                    Military Service: Completed (ผ่านการเกณฑ์ทหารแล้ว)
                     GPAX: 3.85
                     Experience: 1. July 10, 2023 - Present - Vanness Plus Consulting Co., Ltd. - Programmer (Built and developed fully functional websites using modern programming languages (PHP, Vue, Nuxt, MySQL) to ensure responsiveness, scalability, and performance. Designed appealing and user-friendly interfaces, focusing on User Experience (UX) design principles to enhance usability and functionality. Wrote comprehensive user manuals and documentation, providing step-by-step guidance and troubleshooting tips for users and team members, including ongoing maintenance and improvements.)
                               2. April 1, 2023 - June 17, 2023 (2 Month 16 Day) Bank for Agriculture and Agricultural Cooperatives (BAAC) - Intern (Provided customer service, opened accounts, issued ATM cards, A-GEN cards, and Gold cards. Assisted with A-Mobile and Mobile Banking applications. Supported financial operations: printing and photocopying documents, handling cash boxes for ATM refills. Supported loan operations: printing and folding invoices, data entry for BAAC Taweerak 99 and BAAC Maubrak insurance.)

@@ -7,6 +7,7 @@ import {
   IconMail,
   IconSparkles,
   IconUser,
+  IconX,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
@@ -108,12 +109,13 @@ export default function BottomNav() {
               chatOpen && "ring-4 ring-primary/25"
             )}
           >
-            <IconSparkles size={24} stroke={2} />
+            {chatOpen ? <IconX size={24} stroke={2} /> : <IconSparkles size={24} stroke={2} />}
           </span>
         </button>
-      </div>
 
-      <AIChat isOpen={chatOpen} onOpenChange={setChatOpen} />
+        {/* The chat pops up straight above the AI button. */}
+        <AIChat isOpen={chatOpen} onOpenChange={setChatOpen} />
+      </div>
     </>
   );
 }
