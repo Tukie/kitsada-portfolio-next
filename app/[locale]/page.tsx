@@ -26,9 +26,7 @@ export default function Home() {
   return (
     <div className="relative">
       <Hero />
-      <SectionWrapper className="bg-primary" id="about">
-        <About />
-      </SectionWrapper>
+      <About />
       <SectionWrapper id="experience">
         <Experiences />
       </SectionWrapper>

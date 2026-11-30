@@ -18,18 +18,26 @@
     "sub": "{years}+ years shipping Vue & PHP in production. Now building with React and Next.js."
   },
   "About": {
-    "title": "About Me",
-    "description": "Biography and Educational Background",
-    "name": "Name",
-    "fullName": "Kritsada Butnam",
-    "age": "Age",
-    "phoneNumber": "Phone Number",
-    "email": "Email",
-    "lineId": "Line ID",
-    "address": "Address",
-    "addressValue": "Ubon Ratchathani",
-    "education": "Education",
-    "educationValue": "Udon Thani Rajabhat University"
+    "eyebrow": "About",
+    "statement": "{years} years of building systems people use at work every day — from the database to the button they click. Now bringing that to React and Next.js.",
+    "strengths": [
+      {
+        "title": "Ship to production",
+        "body": "Full web apps from database to UI with PHP, Vue, Nuxt and MySQL, running for real users."
+      },
+      {
+        "title": "Interfaces people can use",
+        "body": "UI built on UX principles with PrimeVue, Bootstrap and Tailwind."
+      },
+      {
+        "title": "Leave things documented",
+        "body": "User manuals and step-by-step docs, so users and teammates never get stuck."
+      }
+    ],
+    "educationLabel": "Education",
+    "educationValue": "Computer Business, Udon Thani Rajabhat University",
+    "educationNote": "GPAX 3.85 · 2023",
+    "yearsLabel": "Years building production systems"
   },
   "Experience": {
     "title": "Experience",
