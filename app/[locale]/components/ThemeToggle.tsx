@@ -2,16 +2,12 @@
 
 import { useTheme } from "next-themes";
 import { IconMoon, IconSun } from "@tabler/icons-react";
-import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
+import { useMounted } from "@/lib/use-mounted";
 
 export default function ThemeToggle() {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   const { theme, setTheme } = useTheme();
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   if (!mounted) return null;
 
