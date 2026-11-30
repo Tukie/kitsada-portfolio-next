@@ -4,7 +4,6 @@
 // arch's foot, below the face (blend mode keeps it readable on both photo and background). On scroll the
 // arch narrows, the photo drifts and the name's letter-spacing opens up. Behind it all, the tools I
 // use float around (HeroStack).
-import dayjs from "dayjs";
 import Image from "next/image";
 import { useRef } from "react";
 import { useTranslations } from "next-intl";
@@ -12,12 +11,9 @@ import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 import DownloadResume from "./DownloadResume";
 import HeroStack from "./HeroStack";
 
-const WORK_START = "2023-07-10";
-
-export default function Hero() {
+export default function Hero({ years }: { years: number }) {
   const root = useRef<HTMLElement>(null);
   const t = useTranslations("Hero");
-  const years = dayjs().diff(dayjs(WORK_START), "year");
   const name = t("name");
 
   useGSAP(
@@ -48,8 +44,12 @@ export default function Hero() {
   return (
     <section
       ref={root}
-      className="invisible relative flex min-h-dvh flex-col items-center justify-center px-6 pt-20 pb-28 text-center"
+      className="hero-root invisible relative flex min-h-dvh flex-col items-center justify-center px-6 pt-20 pb-28 text-center"
     >
+      {/* Hidden until the intro starts; without JavaScript there is no intro, so show it as is. */}
+      <noscript>
+        <style>{".hero-root{visibility:visible!important}"}</style>
+      </noscript>
       <HeroStack />
       {/* Positioned so it paints over the floating tiles; no z-index, so the name's blend mode still
           reaches the page behind. */}

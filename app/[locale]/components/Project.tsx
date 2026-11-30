@@ -181,6 +181,7 @@ export default function Project() {
                         className="group inline-flex w-fit items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.03]"
                       >
                         {t("view")}
+                        <span className="sr-only">: {p.title}</span>
                         <IconArrowUpRight size={18} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </a>
                     </span>

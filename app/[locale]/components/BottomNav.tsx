@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   IconBriefcase,
   IconLayoutGrid,
@@ -27,10 +27,12 @@ export default function BottomNav() {
   const t = useTranslations("Navbar");
   const [active, setActive] = useState<string | null>(null);
   const [chatOpen, setChatOpen] = useState(false);
+  const aiButton = useRef<HTMLButtonElement>(null);
 
   // Highlight the section in the middle of the screen.
   useEffect(() => {
-    const ids = items.flatMap((i) => (i.target ? [i.target] : []));
+    // Skills has no menu item, but is watched so nothing stays highlighted while it's on screen.
+    const ids = [...items.flatMap((i) => (i.target ? [i.target] : [])), "skills"];
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {
@@ -59,7 +61,7 @@ export default function BottomNav() {
         {/* Layer 1 — glass bar with the section links. The middle slot only keeps room
             (and the label) for the AI button. */}
         <nav
-          aria-label="Sections"
+          aria-label={t("sections")}
           className="flex items-end gap-1 rounded-[1.75rem] border border-black/5 bg-white px-2 py-2 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.35)] dark:border-white/10 dark:bg-zinc-900"
         >
           {items.map(({ key, target, icon: Icon }) => {
@@ -97,6 +99,7 @@ export default function BottomNav() {
         {/* Layer 2 — the AI button floats over the middle slot and sticks out above the bar.
             Its hit area runs down over the label so the label is clickable too. */}
         <button
+          ref={aiButton}
           type="button"
           onClick={() => setChatOpen((o) => !o)}
           aria-expanded={chatOpen}
@@ -114,7 +117,7 @@ export default function BottomNav() {
         </button>
 
         {/* The chat pops up straight above the AI button. */}
-        <AIChat isOpen={chatOpen} onOpenChange={setChatOpen} />
+        <AIChat isOpen={chatOpen} onOpenChange={setChatOpen} returnFocus={() => aiButton.current?.focus()} />
       </div>
     </>
   );

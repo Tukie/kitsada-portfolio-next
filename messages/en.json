@@ -1,12 +1,20 @@
 {
+  "Metadata": {
+    "title": "Kitsada Butnam · Full-stack Developer",
+    "description": "Portfolio of Kitsada Butnam, a full-stack developer with 3 years of building production web systems with Vue, Nuxt, PHP and MySQL, now expanding into React and Next.js."
+  },
   "Navbar": {
     "name": "KITSADA",
     "about": "About",
     "experience": "Experience",
-    "skills": "Skills",
     "projects": "Projects",
     "ai": "Ask AI",
-    "contact": "Contact"
+    "contact": "Contact",
+    "themeDark": "Switch to dark mode",
+    "themeLight": "Switch to light mode",
+    "switchLang": "เปลี่ยนเป็นภาษาไทย",
+    "github": "GitHub",
+    "sections": "Sections"
   },
   "Hero": {
     "resume": "Resume",
@@ -14,7 +22,8 @@
     "name": "Kitsada Butnam",
     "role": "Full-stack Developer",
     "headline": "Building web systems that organizations rely on every day.",
-    "sub": "{years}+ years of developing Vue and PHP applications in production, now expanding into React and Next.js."
+    "sub": "{years}+ years of developing Vue and PHP applications in production, now expanding into React and Next.js.",
+    "resumeChoose": "Choose the language of the resume."
   },
   "About": {
     "eyebrow": "About",
@@ -79,7 +88,15 @@
     "beginner": "Beginner",
     "intermediate": "Intermediate",
     "advanced": "Advanced",
-    "skillsCount": "{n, plural, one {# skill} other {# skills}}"
+    "skillsCount": "{n, plural, one {# skill} other {# skills}}",
+    "groups": {
+      "Languages": "Languages",
+      "Frontend": "Frontend",
+      "Backend": "Backend",
+      "Mobile": "Mobile",
+      "Database": "Database",
+      "Other": "Other"
+    }
   },
   "Projects": {
     "eyebrow": "Projects",
@@ -134,7 +151,8 @@
       ]
     },
     "credit": "Designed and built by Kitsada Butnam",
-    "top": "Back to top"
+    "top": "Back to top",
+    "askCaption": "Ask AI"
   },
   "AIChat": {
     "title": "Ask AI",

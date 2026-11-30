@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { Noto_Sans_Thai as NotoSansThai } from "next/font/google";
+import { notFound } from "next/navigation";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { routing } from "@/i18n/routing";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 import NavBar from "./components/Navbar";
 import BottomNav from "./components/BottomNav";
 import SmoothScroll from "./components/SmoothScroll";
 import { ThemeProvider } from "./components/theme-provider";
-import { Toaster } from "@/components/ui/sonner";
-import { NextIntlClientProvider } from "next-intl";
 
 // The one typeface for the whole site (Thai + Latin): body, headings (`font-display`) and the small
 // mono-style labels (`font-mono`) all point at it through globals.css.
@@ -17,22 +20,42 @@ const notoSansThai = NotoSansThai({
   variable: "--font-noto-thai",
 });
 
-export const metadata: Metadata = {
-  title: "Kitsada Butnam - Portfolio",
-  description:
-    "A dedicated Full-stack Developer passionate about building robust and user-friendly web applications. Proficient in both front-end and back-end technologies, I thrive on bringing ideas to life from concept to deployment.",
-  icons: {
-    icon: "favicon.png",
-  },
-};
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
 
-export default async function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: t("title"),
+    description: t("description"),
+    icons: { icon: "/favicon.png" },
+    alternates: {
+      canonical: `/${locale}`,
+      languages: Object.fromEntries(routing.locales.map((l) => [l, `/${l}`])),
+    },
+    openGraph: {
+      type: "website",
+      url: `/${locale}`,
+      siteName: t("title"),
+      title: t("title"),
+      description: t("description"),
+      locale: locale === "th" ? "th_TH" : "en_US",
+      images: [{ url: "/profile.png" }],
+    },
+  };
+}
+
+export default async function RootLayout({ children, params }: LayoutProps<"/[locale]">) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  // Lets the pages under this layout render statically for each locale.
+  setRequestLocale(locale);
+
   return (
-    <html lang="en" suppressHydrationWarning className={notoSansThai.variable}>
+    <html lang={locale} suppressHydrationWarning className={notoSansThai.variable}>
       <body className={`${notoSansThai.className} antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
           <NextIntlClientProvider>
@@ -42,7 +65,6 @@ export default async function RootLayout({
             <main>{children}</main>
             <BottomNav />
             <SmoothScroll />
-            <Toaster position="top-center" richColors />
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>

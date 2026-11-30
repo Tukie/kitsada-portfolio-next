@@ -29,8 +29,8 @@ export default function HeroStack() {
     () => {
       const tiles = gsap.utils.toArray<HTMLElement>(".hs-tile");
       tiles.forEach((el) => gsap.set(el, { rotation: Number(el.dataset.rot) }));
-      gsap.from(tiles, { autoAlpha: 0, scale: 0.3, duration: 1, ease: "back.out(2)", stagger: 0.07, delay: 1 });
       if (prefersReducedMotion()) return;
+      gsap.from(tiles, { autoAlpha: 0, scale: 0.3, duration: 1, ease: "back.out(2)", stagger: 0.07, delay: 1 });
 
       tiles.forEach((el) => {
         gsap.to(el, {
