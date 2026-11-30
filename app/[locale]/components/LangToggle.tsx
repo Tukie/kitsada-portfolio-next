@@ -1,11 +1,11 @@
-import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
+import { useMounted } from "@/lib/use-mounted";
 import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 
 export default function LangToggle() {
   const locale = useLocale();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   const router = useRouter();
 
   const changeLang = () => {
@@ -13,10 +13,6 @@ export default function LangToggle() {
       `/${locale === "en" ? "th" : "en"}${window?.location?.hash || ""}`
     );
   };
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   if (!mounted) return null;
 
