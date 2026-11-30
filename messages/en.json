@@ -83,12 +83,40 @@
     "skillsCount": "{n, plural, one {# skill} other {# skills}}"
   },
   "Projects": {
-    "title": "Projects",
-    "description": "Here are some of my projects.",
-    "projects1": "Community Learning Center",
-    "projects2": "Time Attendance System",
-    "projects3": "MovieHub",
-    "view": "View"
+    "eyebrow": "Projects",
+    "title": "Side projects",
+    "hint": "Scroll to browse",
+    "view": "Visit site",
+    "items": [
+      {
+        "title": "Community Learning Center",
+        "kind": "Public website",
+        "desc": "One home for Bueng Kan's community learning centers. Visitors can search centers, read news, download documents and rate the site.",
+        "stack": [
+          "Next.js"
+        ]
+      },
+      {
+        "title": "Time Attendance System",
+        "kind": "Web app",
+        "desc": "Staff clock in and out, request leave and print reports. Admins and staff each get their own view.",
+        "stack": [
+          "PHP",
+          "Bootstrap",
+          "MySQL"
+        ]
+      },
+      {
+        "title": "MovieHub",
+        "kind": "Web app",
+        "desc": "Browse and search movies with IMDb ratings, and keep favorites and a watch-later list.",
+        "stack": [
+          "Next.js"
+        ]
+      }
+    ],
+    "more": "More on GitHub",
+    "moreSub": "Code, experiments and work in progress."
   },
   "Contact": {
     "title": "Contact",

@@ -29,9 +29,7 @@ export default function Home() {
       <About />
       <Experiences />
       <Skill />
-      <SectionWrapper id="project">
-        <Project />
-      </SectionWrapper>
+      <Project />
       <SectionWrapper className="bg-primary" id="contact">
         <Contact />
       </SectionWrapper>
