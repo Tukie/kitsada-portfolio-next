@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { X, Send, Bot, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import dayjs from "dayjs";
 import { useLocale } from "next-intl";
+import { ASK_AI_EVENT } from "@/lib/ask-ai";
 
 interface Message {
   id: string;
@@ -17,15 +18,21 @@ interface Message {
 
 const getInitialMessage = (locale: string) => {
   if (locale === "th") {
-    return "สวัสดี! ผมเป็นผู้ช่วย AI ของคุณ มีอะไรให้ช่วยไหม?";
+    return "สวัสดี ยินดีต้อนรับสู่ผู้ช่วย AI ของกฤษดา สามารถสอบถามข้อมูลเกี่ยวกับประสบการณ์และผลงานได้";
   }
-  return "Hi! I'm your AI assistant. How can I help you today?";
+  return "Hello, this is Kitsada's AI assistant. Feel free to ask about his experience and work.";
 };
 
-export default function AIChat() {
+// Chat panel only. It is opened from the center button of BottomNav.
+export default function AIChat({
+  isOpen,
+  onOpenChange,
+}: {
+  isOpen: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
   const locale = useLocale();
 
-  const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "1",
@@ -36,54 +43,6 @@ export default function AIChat() {
   ]);
   const [inputMessage, setInputMessage] = useState("");
   const [isTyping, setIsTyping] = useState(false);
-
-  const handleSendMessage = async () => {
-    if (!inputMessage.trim()) return;
-
-    const userMessage: Message = {
-      id: dayjs().valueOf().toString(),
-      text: inputMessage,
-      sender: "user",
-      timestamp: dayjs().toDate(),
-    };
-
-    setMessages((prev) => [...prev, userMessage]);
-    setInputMessage("");
-    scrollChatToBottom();
-    setIsTyping(true);
-
-    // Call AI API
-    const aiResponse = await fetch("/api/ai", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ message: inputMessage }),
-    });
-
-    const data = await aiResponse.json();
-    const aiResponseText = data?.data || "";
-    console.log("AI Response:", aiResponseText);
-
-    const aiMessage: Message = {
-      id: dayjs().valueOf().toString(),
-      text: aiResponseText,
-      sender: "ai",
-      timestamp: dayjs().toDate(),
-    };
-    setMessages((prev) => [...prev, aiMessage]);
-    scrollChatToBottom();
-
-    setIsTyping(false);
-    focusInput();
-  };
-
-  const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      handleSendMessage();
-    }
-  };
 
   const focusInput = () => {
     setTimeout(() => {
@@ -106,21 +65,73 @@ export default function AIChat() {
     }
   };
 
+  const sendMessage = async (text: string) => {
+    if (!text.trim() || isTyping) return;
+
+    const userMessage: Message = {
+      id: dayjs().valueOf().toString(),
+      text,
+      sender: "user",
+      timestamp: dayjs().toDate(),
+    };
+
+    setMessages((prev) => [...prev, userMessage]);
+    setInputMessage("");
+    scrollChatToBottom();
+    setIsTyping(true);
+
+    // Call AI API
+    const aiResponse = await fetch("/api/ai", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ message: text }),
+    });
+
+    const data = await aiResponse.json();
+    const aiResponseText = data?.data || "";
+    console.log("AI Response:", aiResponseText);
+
+    const aiMessage: Message = {
+      id: dayjs().valueOf().toString(),
+      text: aiResponseText,
+      sender: "ai",
+      timestamp: dayjs().toDate(),
+    };
+    setMessages((prev) => [...prev, aiMessage]);
+    scrollChatToBottom();
+
+    setIsTyping(false);
+    focusInput();
+  };
+
+  const handleSendMessage = () => sendMessage(inputMessage);
+
+  // askAI() from elsewhere on the page opens the chat and, with a question, sends it.
+  const onAskAI = useEffectEvent((e: Event) => {
+    onOpenChange(true);
+    const question = (e as CustomEvent<string | undefined>).detail;
+    if (question) sendMessage(question);
+  });
+  useEffect(() => {
+    const handler = (e: Event) => onAskAI(e);
+    window.addEventListener(ASK_AI_EVENT, handler);
+    return () => window.removeEventListener(ASK_AI_EVENT, handler);
+  }, []);
+
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      handleSendMessage();
+    }
+  };
+
   return (
     <>
-      {/* Chat Button */}
-      <Button
-        onClick={() => setIsOpen(!isOpen)}
-        className={cn(
-          "fixed bottom-6 right-6 z-50 flex items-center w-14 h-14 justify-center text-white rounded-full shadow-lg hover:bg-primary/90 transition-all duration-300 hover:scale-110 bg-linear-to-r from-blue-500 via-primary-500 to-primary-500",
-        )}
-      >
-        <Bot className="w-6! h-6!" />
-      </Button>
-
       {/* Chat Modal */}
       {isOpen && (
-        <div className="fixed bottom-24 right-6 z-50 w-[90vw] md:w-90 h-[500px] bg-white rounded-lg shadow-2xl border border-gray-200 flex flex-col overflow-hidden animate-in slide-in-from-bottom-5 duration-300">
+        <div className="fixed bottom-28 right-4 md:right-6 z-50 w-[calc(100vw-2rem)] md:w-90 h-[min(500px,calc(100dvh-9rem))] bg-white rounded-lg shadow-2xl border border-gray-200 flex flex-col overflow-hidden animate-in slide-in-from-bottom-5 duration-300">
           {/* Header */}
           <div className="bg-primary text-white p-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -131,7 +142,7 @@ export default function AIChat() {
               </div>
             </div>
             <Button
-              onClick={() => setIsOpen(false)}
+              onClick={() => onOpenChange(false)}
               className="text-white/80 hover:text-white transition-colors"
             >
               <X className="w-5 h-5" />
@@ -141,6 +152,7 @@ export default function AIChat() {
           {/* Messages Container */}
           <div
             id="chat-container"
+            data-lenis-prevent
             className="flex-1 overflow-y-auto p-4 space-y-3 bg-gray-50"
           >
             {messages.map((message) => (

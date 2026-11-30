@@ -5,71 +5,135 @@
     "experience": "Experience",
     "skills": "Skills",
     "projects": "Projects",
+    "ai": "Ask AI",
     "contact": "Contact"
   },
   "Hero": {
-    "title": "Welcome to my portfolio website",
-    "firstName": "KITSADA",
-    "lastName": "BUTNAM",
     "resume": "Resume",
-    "downloadResume": "Download Resume"
+    "downloadResume": "Download Resume",
+    "name": "Kitsada Butnam",
+    "role": "Full-stack Developer",
+    "headline": "Building web systems that organizations rely on every day.",
+    "sub": "{years}+ years of developing Vue and PHP applications in production, now expanding into React and Next.js."
   },
   "About": {
-    "title": "About Me",
-    "description": "Biography and Educational Background",
-    "name": "Name",
-    "fullName": "Kritsada Butnam",
-    "age": "Age",
-    "phoneNumber": "Phone Number",
-    "email": "Email",
-    "lineId": "Line ID",
-    "address": "Address",
-    "addressValue": "Ubon Ratchathani",
-    "education": "Education",
-    "educationValue": "Udon Thani Rajabhat University"
-  },
-  "Experience": {
-    "title": "Experience",
-    "description": "Work history and past achievements",
-    "year": "Year",
-    "month": "Month",
-    "day": "Day",
-    "jobs": [
+    "eyebrow": "About",
+    "statement": "{years} years of building systems that people rely on in their daily work, from the database to the user interface.",
+    "strengths": [
       {
-        "period": "July 10, 2023 - Present",
-        "company": "Vanness Plus Consulting Co., Ltd.",
-        "position": "Programmer",
-        "description": "Built and developed fully functional websites using modern programming languages (PHP, Vue, Nuxt, MySQL) to ensure responsiveness, scalability, and performance. Designed appealing and user-friendly interfaces, focusing on User Experience (UX) design principles to enhance usability and functionality. Wrote comprehensive user manuals and documentation, providing step-by-step guidance and troubleshooting tips for users and team members, including ongoing maintenance and improvements."
+        "title": "Production-ready delivery",
+        "body": "Complete web applications, from database to user interface, built with PHP, Vue, Nuxt and MySQL for real users."
       },
       {
-        "period": "April 1, 2023 - June 17, 2023",
-        "company": "Bank for Agriculture and Agricultural Cooperatives (BAAC)",
-        "position": "Intern",
-        "description": "Provided customer service, opened accounts, issued ATM cards, A-GEN cards, and Gold cards. Assisted with A-Mobile and Mobile Banking applications. Supported financial operations: printing and photocopying documents, handling cash boxes for ATM refills. Supported loan operations: printing and folding invoices, data entry for BAAC Taweerak 99 and BAAC Maubrak insurance."
+        "title": "Usable interfaces",
+        "body": "User interfaces designed on UX principles with PrimeVue, Bootstrap and Tailwind CSS."
+      },
+      {
+        "title": "Thorough documentation",
+        "body": "User manuals and step-by-step documentation that help users and teammates work smoothly."
       }
-    ]
+    ],
+    "educationLabel": "Education",
+    "educationValue": "Computer Business, Udon Thani Rajabhat University",
+    "educationNote": "GPAX 3.85 · 2023",
+    "yearsLabel": "Years of production development"
+  },
+  "Experience": {
+    "eyebrow": "Experience",
+    "title": "Work experience",
+    "totalLabel": "in production web development",
+    "years": "{n, plural, one {# year} other {# years}}",
+    "months": "{n, plural, one {# month} other {# months}}",
+    "now": "Now",
+    "job": {
+      "company": "Vanness Plus Consulting Co., Ltd.",
+      "position": "Programmer",
+      "period": "Jul 2023 — Present",
+      "bullets": [
+        "Develop and maintain production web applications end to end with PHP (Leaf), Vue, Nuxt and MySQL.",
+        "Design responsive, user-friendly interfaces based on UX principles.",
+        "Prepare user manuals and step-by-step documentation for users and the team.",
+        "Continuously maintain and improve systems after launch, including fixes and new features."
+      ],
+      "stack": [
+        "Leaf PHP",
+        "Vue",
+        "Nuxt",
+        "PrimeVue",
+        "Bootstrap",
+        "MySQL"
+      ]
+    },
+    "earlier": {
+      "label": "Previous experience",
+      "company": "Bank for Agriculture and Agricultural Cooperatives (BAAC)",
+      "position": "Intern",
+      "period": "Apr — Jun 2023"
+    }
   },
   "Skill": {
-    "title": "Skills",
-    "description": "Skills and expertise",
+    "eyebrow": "Skills",
+    "title": "Tools and technologies",
+    "center": "Skills",
+    "hint": "Hover over an icon to see the skill and proficiency level",
     "beginner": "Beginner",
     "intermediate": "Intermediate",
-    "advanced": "Advanced"
+    "advanced": "Advanced",
+    "skillsCount": "{n, plural, one {# skill} other {# skills}}"
   },
   "Projects": {
-    "title": "Projects",
-    "description": "Here are some of my projects.",
-    "projects1": "Community Learning Center",
-    "projects2": "Time Attendance System",
-    "projects3": "MovieHub",
-    "view": "View"
+    "eyebrow": "Projects",
+    "title": "Side projects",
+    "hint": "Scroll to view the next project",
+    "view": "Visit site",
+    "items": [
+      {
+        "title": "Community Learning Center",
+        "kind": "Public website",
+        "desc": "A single source for Bueng Kan's community learning centers, with center search, news, document downloads and site ratings.",
+        "stack": [
+          "Next.js"
+        ]
+      },
+      {
+        "title": "Time Attendance System",
+        "kind": "Web app",
+        "desc": "A system for staff to record working hours, submit leave requests and print reports, with separate permissions for administrators and users.",
+        "stack": [
+          "PHP",
+          "Bootstrap",
+          "MySQL"
+        ]
+      },
+      {
+        "title": "MovieHub",
+        "kind": "Web app",
+        "desc": "A web application for searching and browsing films with IMDb ratings, including a favorites list and a watch-later list.",
+        "stack": [
+          "Next.js"
+        ]
+      }
+    ],
+    "more": "More projects on GitHub",
+    "moreSub": "Source code, experiments and work in progress."
   },
   "Contact": {
-    "title": "Contact",
-    "description": "Please fill out the form below to contact me and let me know that you are interested in communication with me",
-    "name": "Name",
+    "eyebrow": "Contact",
+    "title": "Get in touch.",
+    "sub": "For a full-stack role or a project, please get in touch by email or LINE.",
     "email": "Email",
-    "message": "Message",
-    "send": "Send"
+    "copy": "Copy",
+    "copied": "Copied",
+    "resume": "Resume",
+    "ask": {
+      "title": "Ask the AI assistant",
+      "questions": [
+        "What experience does Kitsada have with Vue?",
+        "Which projects were built with Next.js?",
+        "How many years of experience does Kitsada have?"
+      ]
+    },
+    "credit": "Designed and built by Kitsada Butnam",
+    "top": "Back to top"
   }
 }
