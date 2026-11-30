@@ -26,7 +26,7 @@ const STRENGTH_ICONS = [
 type Strength = { title: string; body: string };
 
 const card =
-  "about-card group rounded-[1.75rem] border border-black/5 bg-white p-7 transition-[translate,box-shadow] duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-24px_rgba(0,0,0,0.3)] dark:border-white/10 dark:bg-zinc-900 md:p-8";
+  "about-card fx-card group rounded-[1.75rem] border border-black/5 bg-white p-7 transition-[translate,box-shadow] duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-24px_rgba(0,0,0,0.3)] dark:border-white/10 dark:bg-zinc-900 md:p-8";
 const iconWrap =
   "about-pop grid size-11 shrink-0 place-items-center rounded-full bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white";
 
@@ -94,7 +94,7 @@ export default function About() {
 
         <div
           data-delay="0.12"
-          className={cn(card, "flex flex-col justify-between gap-10 border-transparent bg-primary text-white dark:border-transparent dark:bg-primary")}
+          className={cn(card, "fx-light flex flex-col justify-between gap-10 border-transparent bg-primary text-white dark:border-transparent dark:bg-primary")}
         >
           <p className="font-display text-[clamp(4.5rem,9vw,7.5rem)] leading-none font-semibold">
             <span className="about-count">{years}</span>

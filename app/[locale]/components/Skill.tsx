@@ -215,7 +215,7 @@ function SkillHeader({ className }: { className?: string }) {
   return (
     <div className={className}>
       <h2 className="font-mono text-xs tracking-[0.25em] text-foreground/50 uppercase">03 — {t("eyebrow")}</h2>
-      <p className="mt-4 font-display text-4xl font-semibold md:text-5xl">{t("title")}</p>
+      <p data-reveal className="mt-4 font-display text-4xl font-semibold md:text-5xl">{t("title")}</p>
     </div>
   );
 }
@@ -250,9 +250,9 @@ function SkillsSrList() {
 function MobileSkillCards({ className }: { className?: string }) {
   const t = useTranslations("Skill");
   return (
-    <div aria-hidden className={cn("mt-10 grid gap-4 md:hidden", className)}>
+    <div aria-hidden data-stagger className={cn("mt-10 grid gap-4 md:hidden", className)}>
       {GROUPS.map((g) => (
-        <div key={g.name} className="rounded-[1.75rem] border border-black/5 bg-white p-6 dark:border-white/10 dark:bg-zinc-900">
+        <div key={g.name} className="fx-card rounded-[1.75rem] border border-black/5 bg-white p-6 dark:border-white/10 dark:bg-zinc-900">
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-2 font-mono text-xs font-medium tracking-[0.15em] uppercase">
               <span className="size-2.5 rounded-full" style={{ backgroundColor: g.color }} />

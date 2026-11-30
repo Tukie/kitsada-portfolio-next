@@ -174,3 +174,27 @@ button {
   @apply cursor-pointer;
 }
 
+
+/* Card light: a soft glow that follows the cursor over a card. MotionFx sets --mx / --my.
+   In the components layer so utilities on the card still win. */
+@layer components {
+  .fx-card {
+    position: relative;
+  }
+  .fx-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(110 65 254 / 0.1), transparent 45%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .fx-card:hover::after {
+    opacity: 1;
+  }
+  .fx-card.fx-light::after {
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.22), transparent 45%);
+  }
+}

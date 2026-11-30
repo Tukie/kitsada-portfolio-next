@@ -4,6 +4,7 @@ import Hero from "./components/Hero";
 import Skill from "./components/Skill";
 import Project from "./components/Project";
 import Contact from "./components/Contact";
+import MotionFx from "./components/MotionFx";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <Skill />
       <Project />
       <Contact />
+      <MotionFx />
     </div>
   );
 }

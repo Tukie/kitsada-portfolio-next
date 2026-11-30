@@ -134,7 +134,7 @@ export default function Project() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <h2 className="pj-head font-mono text-xs tracking-[0.25em] text-foreground/50 uppercase">04 — {t("eyebrow")}</h2>
-            <p className="pj-head mt-4 font-display text-4xl font-semibold md:text-5xl">{t("title")}</p>
+            <p data-reveal className="mt-4 font-display text-4xl font-semibold md:text-5xl">{t("title")}</p>
           </div>
 
           <div className="pj-head hidden w-48 shrink-0 md:block">
@@ -154,7 +154,8 @@ export default function Project() {
             {items.map((p, i) => (
               <article
                 key={p.link}
-                className="pj-panel grid gap-6 rounded-[1.75rem] border border-black/5 bg-white p-5 dark:border-white/10 dark:bg-zinc-900 md:min-h-[min(60svh,540px)] md:w-[min(80vw,1080px)] md:grid-cols-12 md:gap-10 md:p-8"
+                data-tilt
+                className="pj-panel fx-card grid gap-6 rounded-[1.75rem] border border-black/5 bg-white p-5 dark:border-white/10 dark:bg-zinc-900 md:min-h-[min(60svh,540px)] md:w-[min(80vw,1080px)] md:grid-cols-12 md:gap-10 md:p-8"
               >
                 <div className="flex flex-col md:col-span-5">
                   <div className="pj-reveal flex items-baseline justify-between gap-4">
@@ -170,15 +171,20 @@ export default function Project() {
                       </li>
                     ))}
                   </ul>
-                  <a
-                    href={p.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="pj-reveal group mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.03]"
-                  >
-                    {t("view")}
-                    <IconArrowUpRight size={18} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </a>
+                  {/* Reveal, magnet and hover scale each on their own layer, so they never share a transform. */}
+                  <div className="pj-reveal mt-6 w-fit">
+                    <span data-magnetic className="inline-block">
+                      <a
+                        href={p.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group inline-flex w-fit items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.03]"
+                      >
+                        {t("view")}
+                        <IconArrowUpRight size={18} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </a>
+                    </span>
+                  </div>
                 </div>
 
                 <a

@@ -2,13 +2,15 @@
 
 // Hero — centered "arch portrait". The portrait opens inside an arch and the name sits at the
 // arch's foot, below the face (blend mode keeps it readable on both photo and background). On scroll the
-// arch narrows, the photo drifts and the name's letter-spacing opens up.
+// arch narrows, the photo drifts and the name's letter-spacing opens up. Behind it all, the tools I
+// use float around (HeroStack).
 import dayjs from "dayjs";
 import Image from "next/image";
 import { useRef } from "react";
 import { useTranslations } from "next-intl";
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 import DownloadResume from "./DownloadResume";
+import HeroStack from "./HeroStack";
 
 const WORK_START = "2023-07-10";
 
@@ -48,27 +50,34 @@ export default function Hero() {
       ref={root}
       className="invisible relative flex min-h-dvh flex-col items-center justify-center px-6 pt-20 pb-28 text-center"
     >
-      <p className="hero-fade font-mono text-xs tracking-[0.25em] text-foreground/50 uppercase">
-        {t("role")} · {t("location")}
-      </p>
+      <HeroStack />
+      {/* Positioned so it paints over the floating tiles; no z-index, so the name's blend mode still
+          reaches the page behind. */}
+      <div className="relative flex w-full flex-col items-center">
+        <p className="hero-fade font-mono text-xs tracking-[0.25em] text-foreground/50 uppercase">
+          {t("role")} · {t("location")}
+        </p>
 
-      {/* Arch width also follows screen height, so the whole hero fits in one screen under the header. */}
-      <div className="hero-arch mt-8 aspect-[4/5] w-[min(68vw,360px,calc((100svh-28rem)*0.8))] overflow-hidden">
-        <Image src="/profile.png" alt={name} width={480} height={600} priority className="hero-photo h-full w-full object-cover" />
-      </div>
-      {/* Pulled up by its own height so it sits on the shirt at the arch's foot, clear of the face. */}
-      <h1 className="hero-name relative z-10 -mt-[1.1em] w-full font-display text-[clamp(2.8rem,9vw,8.5rem)] leading-none font-semibold whitespace-nowrap text-white mix-blend-difference">
-        <span className="block overflow-hidden">
-          <span className="hero-name-inner block">{name}</span>
-        </span>
-      </h1>
+        {/* Arch width also follows screen height, so the whole hero fits in one screen under the header. */}
+        <div className="hero-arch mt-8 aspect-[4/5] w-[min(68vw,360px,calc((100svh-28rem)*0.8))] overflow-hidden">
+          <Image src="/profile.png" alt={name} width={480} height={600} priority className="hero-photo h-full w-full object-cover" />
+        </div>
+        {/* Pulled up by its own height so it sits on the shirt at the arch's foot, clear of the face. */}
+        <h1 className="hero-name relative z-10 -mt-[1.1em] w-full font-display text-[clamp(2.8rem,9vw,8.5rem)] leading-none font-semibold whitespace-nowrap text-white mix-blend-difference">
+          <span className="block overflow-hidden">
+            <span className="hero-name-inner block">{name}</span>
+          </span>
+        </h1>
 
-      <p className="hero-fade mt-10 max-w-xl font-display text-2xl">{t("headline")}</p>
-      <p className="hero-fade mt-3 max-w-xl text-foreground/60">{t("sub", { years })}</p>
-      <div className="hero-fade mt-8">
-        <DownloadResume
-          onDownloadResume={(lang) => window.open(`/resume/resume-kitsada-butnam-${lang}.pdf`, "_blank")}
-        />
+        <p className="hero-fade mt-10 max-w-xl font-display text-2xl">{t("headline")}</p>
+        <p className="hero-fade mt-3 max-w-xl text-foreground/60">{t("sub", { years })}</p>
+        <div className="hero-fade mt-8">
+          <span data-magnetic className="inline-block">
+            <DownloadResume
+              onDownloadResume={(lang) => window.open(`/resume/resume-kitsada-butnam-${lang}.pdf`, "_blank")}
+            />
+          </span>
+        </div>
       </div>
     </section>
   );

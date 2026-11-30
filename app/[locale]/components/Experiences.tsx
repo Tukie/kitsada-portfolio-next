@@ -15,7 +15,7 @@ const WORK_START = "2023-07-10";
 type Job = { company: string; position: string; period: string; bullets: string[]; stack: string[] };
 
 const card =
-  "exp-card rounded-[1.75rem] border border-black/5 bg-white p-7 dark:border-white/10 dark:bg-zinc-900 md:p-10";
+  "exp-card fx-card rounded-[1.75rem] border border-black/5 bg-white p-7 dark:border-white/10 dark:bg-zinc-900 md:p-10";
 
 export default function Experiences() {
   const root = useRef<HTMLElement>(null);
@@ -90,7 +90,7 @@ export default function Experiences() {
         <div className="md:col-span-4">
           <div className="md:sticky md:top-28">
             <h2 className="exp-head font-mono text-xs tracking-[0.25em] text-foreground/50 uppercase">02 — {t("eyebrow")}</h2>
-            <p className="exp-head mt-4 font-display text-4xl font-semibold md:text-5xl">{t("title")}</p>
+            <p data-reveal className="mt-4 font-display text-4xl font-semibold md:text-5xl">{t("title")}</p>
             <div className="exp-duration mt-10 font-display text-5xl leading-[1.05] font-semibold text-primary md:text-6xl">
               {duration.map((d) => (
                 <span key={String(d)} className="block overflow-hidden">
