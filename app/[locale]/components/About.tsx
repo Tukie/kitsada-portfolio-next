@@ -43,7 +43,9 @@ export default function About() {
       gsap.utils.toArray<HTMLElement>(".about-card").forEach((el) => {
         const tl = gsap.timeline({
           delay: Number(el.dataset.delay ?? 0),
-          scrollTrigger: { trigger: el, start: "top 88%", once: true },
+          // No `once: true`: a once-trigger that is already passed kills itself inside ScrollTrigger's
+          // refresh loop (e.g. reloading mid-page) and crashes it. Default toggleActions play once anyway.
+          scrollTrigger: { trigger: el, start: "top 88%" },
         });
         tl.from(el, { autoAlpha: 0, y: 60, scale: 0.96, duration: 1, ease: "expo.out" });
 
@@ -61,22 +63,20 @@ export default function About() {
       });
 
       // Thai has no spaces between words, so the Thai copy is spaced at phrase breaks: each
-      // phrase inks in as one "word".
-      SplitText.create(".about-statement", {
-        type: "words",
-        autoSplit: true,
-        onSplit: (self) =>
-          gsap.fromTo(
-            self.words,
-            { opacity: 0.2 },
-            {
-              opacity: 1,
-              stagger: 0.1,
-              ease: "none",
-              scrollTrigger: { trigger: ".about-statement", start: "top 80%", end: "bottom 45%", scrub: true },
-            }
-          ),
-      });
+      // phrase inks in as one "word". Split once, without autoSplit: word spans wrap on their
+      // own, and re-splitting from autoSplit creates a ScrollTrigger in the middle of a
+      // ScrollTrigger refresh, which crashes the page on reload.
+      const split = SplitText.create(".about-statement", { type: "words" });
+      gsap.fromTo(
+        split.words,
+        { opacity: 0.2 },
+        {
+          opacity: 1,
+          stagger: 0.1,
+          ease: "none",
+          scrollTrigger: { trigger: ".about-statement", start: "top 80%", end: "bottom 45%", scrub: true },
+        }
+      );
     },
     { scope: root }
   );
