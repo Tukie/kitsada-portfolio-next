@@ -46,13 +46,14 @@ export default function Hero() {
   return (
     <section
       ref={root}
-      className="invisible relative flex min-h-dvh flex-col items-center justify-center px-6 pt-24 pb-36 text-center"
+      className="invisible relative flex min-h-dvh flex-col items-center justify-center px-6 pt-20 pb-28 text-center"
     >
       <p className="hero-fade font-mono text-xs tracking-[0.25em] text-foreground/50 uppercase">
         {t("role")} · {t("location")}
       </p>
 
-      <div className="hero-arch mt-8 aspect-[4/5] w-[min(68vw,360px)] overflow-hidden">
+      {/* Arch width also follows screen height, so the whole hero fits in one screen under the header. */}
+      <div className="hero-arch mt-8 aspect-[4/5] w-[min(68vw,360px,calc((100svh-28rem)*0.8))] overflow-hidden">
         <Image src="/profile.png" alt={name} width={480} height={600} priority className="hero-photo h-full w-full object-cover" />
       </div>
       {/* Pulled up by its own height so it sits on the shirt at the arch's foot, clear of the face. */}
