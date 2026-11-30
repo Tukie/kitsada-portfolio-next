@@ -5,7 +5,6 @@ import Skill from "./components/Skill";
 import Project from "./components/Project";
 import Contact from "./components/Contact";
 import { cn } from "@/lib/utils";
-import AIChat from "./components/AIChat";
 
 const SectionWrapper = ({
   children,
@@ -44,8 +43,7 @@ export default function Home() {
       <SectionWrapper className="bg-primary" id="contact">
         <Contact />
       </SectionWrapper>
-      
-      <AIChat />
+
     </div>
   );
 }

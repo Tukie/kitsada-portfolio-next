@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Noto_Sans_Thai as NotoSansThai } from "next/font/google";
 import "./globals.css";
 import NavBar from "./components/Navbar";
+import BottomNav from "./components/BottomNav";
+import SmoothScroll from "./components/SmoothScroll";
 import { ThemeProvider } from "./components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { NextIntlClientProvider } from "next-intl";
@@ -27,7 +29,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
+    <html lang="en" suppressHydrationWarning>
       <body className={`${notoSansThai.className} antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
           <NextIntlClientProvider>
@@ -35,6 +37,8 @@ export default async function RootLayout({
               <NavBar />
             </header>
             <main>{children}</main>
+            <BottomNav />
+            <SmoothScroll />
             <Toaster position="top-center" richColors />
           </NextIntlClientProvider>
         </ThemeProvider>
