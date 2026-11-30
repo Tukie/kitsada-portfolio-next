@@ -1,29 +1,57 @@
 "use client";
 
-import { useEffect, useEffectEvent, useState } from "react";
-import { X, Send, Bot, User } from "lucide-react";
+// AI chat panel. It lives inside BottomNav's centered wrapper and pops up straight above the
+// Ask AI button, growing out of it. It stays mounted while closed so the conversation is kept.
+import { Fragment, useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
+import { IconArrowUp, IconSparkles, IconX } from "@tabler/icons-react";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import dayjs from "dayjs";
-import { useLocale } from "next-intl";
 import { ASK_AI_EVENT } from "@/lib/ask-ai";
 
 interface Message {
-  id: string;
+  id: number;
   text: string;
   sender: "user" | "ai";
-  timestamp: Date;
 }
 
-const getInitialMessage = (locale: string) => {
-  if (locale === "th") {
-    return "สวัสดี ยินดีต้อนรับสู่ผู้ช่วย AI ของกฤษดา สามารถสอบถามข้อมูลเกี่ยวกับประสบการณ์และผลงานได้";
-  }
-  return "Hello, this is Kitsada's AI assistant. Feel free to ask about his experience and work.";
-};
+// The model answers in light markdown: **bold** and "- " lists. Render just those.
+function renderInline(text: string) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+    part.startsWith("**") && part.endsWith("**") ? (
+      <strong key={i} className="font-semibold">
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      <Fragment key={i}>{part}</Fragment>
+    )
+  );
+}
 
-// Chat panel only. It is opened from the center button of BottomNav.
+function RichText({ text }: { text: string }) {
+  const blocks: ReactNode[] = [];
+  let list: string[] = [];
+  const flush = () => {
+    if (!list.length) return;
+    blocks.push(
+      <ul key={blocks.length} className="list-disc space-y-1 pl-5">
+        {list.map((item, i) => (
+          <li key={i}>{renderInline(item)}</li>
+        ))}
+      </ul>
+    );
+    list = [];
+  };
+  text.split("\n").forEach((raw) => {
+    const line = raw.trim();
+    const bullet = line.match(/^(?:[-*•]|\d+\.)\s+(.*)$/);
+    if (bullet) return void list.push(bullet[1]);
+    flush();
+    if (line) blocks.push(<p key={blocks.length}>{renderInline(line)}</p>);
+  });
+  flush();
+  return <div className="space-y-2">{blocks}</div>;
+}
+
 export default function AIChat({
   isOpen,
   onOpenChange,
@@ -31,82 +59,45 @@ export default function AIChat({
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
-  const locale = useLocale();
+  const t = useTranslations("AIChat");
+  const suggestions = useTranslations("Contact").raw("ask.questions") as string[];
 
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: "1",
-      text: getInitialMessage(locale),
-      sender: "ai",
-      timestamp: dayjs().toDate(),
-    },
-  ]);
-  const [inputMessage, setInputMessage] = useState("");
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
+  const scroller = useRef<HTMLDivElement>(null);
+  const field = useRef<HTMLInputElement>(null);
 
-  const focusInput = () => {
-    setTimeout(() => {
-      const input = document.getElementById("chat-input");
-      if (input) {
-        input.focus();
-      }
-    }, 100);
-  };
-
-  const scrollChatToBottom = () => {
-    const chatContainer = document.getElementById("chat-container");
-    if (chatContainer) {
-      setTimeout(() => {
-        chatContainer.scrollTo({
-          top: chatContainer.scrollHeight + 100000,
-          behavior: "smooth",
-        });
-      }, 100);
-    }
-  };
+  const scrollToBottom = () =>
+    requestAnimationFrame(() =>
+      scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: "smooth" })
+    );
 
   const sendMessage = async (text: string) => {
     if (!text.trim() || isTyping) return;
-
-    const userMessage: Message = {
-      id: dayjs().valueOf().toString(),
-      text,
-      sender: "user",
-      timestamp: dayjs().toDate(),
-    };
-
-    setMessages((prev) => [...prev, userMessage]);
-    setInputMessage("");
-    scrollChatToBottom();
+    setMessages((prev) => [...prev, { id: Date.now(), text: text.trim(), sender: "user" }]);
+    setInput("");
     setIsTyping(true);
+    scrollToBottom();
 
-    // Call AI API
-    const aiResponse = await fetch("/api/ai", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ message: text }),
-    });
+    let reply: string;
+    try {
+      const res = await fetch("/api/ai", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text }),
+      });
+      const data = await res.json();
+      reply = res.ok && data?.data ? data.data : t("error");
+    } catch {
+      reply = t("error");
+    }
 
-    const data = await aiResponse.json();
-    const aiResponseText = data?.data || "";
-    console.log("AI Response:", aiResponseText);
-
-    const aiMessage: Message = {
-      id: dayjs().valueOf().toString(),
-      text: aiResponseText,
-      sender: "ai",
-      timestamp: dayjs().toDate(),
-    };
-    setMessages((prev) => [...prev, aiMessage]);
-    scrollChatToBottom();
-
+    setMessages((prev) => [...prev, { id: Date.now(), text: reply, sender: "ai" }]);
     setIsTyping(false);
-    focusInput();
+    scrollToBottom();
+    field.current?.focus();
   };
-
-  const handleSendMessage = () => sendMessage(inputMessage);
 
   // askAI() from elsewhere on the page opens the chat and, with a question, sends it.
   const onAskAI = useEffectEvent((e: Event) => {
@@ -120,138 +111,149 @@ export default function AIChat({
     return () => window.removeEventListener(ASK_AI_EVENT, handler);
   }, []);
 
-  const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      handleSendMessage();
-    }
-  };
+  // Focus the field on open; Escape closes.
+  const onKey = useEffectEvent((e: KeyboardEvent) => {
+    if (e.key === "Escape") onOpenChange(false);
+  });
+  useEffect(() => {
+    if (!isOpen) return;
+    const id = setTimeout(() => field.current?.focus({ preventScroll: true }), 200);
+    const handler = (e: KeyboardEvent) => onKey(e);
+    window.addEventListener("keydown", handler);
+    return () => {
+      clearTimeout(id);
+      window.removeEventListener("keydown", handler);
+    };
+  }, [isOpen]);
 
   return (
-    <>
-      {/* Chat Modal */}
-      {isOpen && (
-        <div className="fixed bottom-28 right-4 md:right-6 z-50 w-[calc(100vw-2rem)] md:w-90 h-[min(500px,calc(100dvh-9rem))] bg-white rounded-lg shadow-2xl border border-gray-200 flex flex-col overflow-hidden animate-in slide-in-from-bottom-5 duration-300">
-          {/* Header */}
-          <div className="bg-primary text-white p-4 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <Bot className="w-6 h-6" />
-              <div>
-                <h3 className="font-semibold">AI Assistant</h3>
-                <p className="text-xs text-white!">Always here to help</p>
-              </div>
-            </div>
-            <Button
-              onClick={() => onOpenChange(false)}
-              className="text-white/80 hover:text-white transition-colors"
-            >
-              <X className="w-5 h-5" />
-            </Button>
-          </div>
-
-          {/* Messages Container */}
-          <div
-            id="chat-container"
-            data-lenis-prevent
-            className="flex-1 overflow-y-auto p-4 space-y-3 bg-gray-50"
-          >
-            {messages.map((message) => (
-              <div
-                key={message.id}
-                className={cn(
-                  "flex gap-3 max-w-[80%]",
-                  message.sender === "user" ? "ml-auto flex-row-reverse" : "",
-                )}
-              >
-                <div
-                  className={cn(
-                    "w-8 h-8 rounded-full flex items-center justify-center shrink-0",
-                    message.sender === "user"
-                      ? "bg-primary text-white"
-                      : "bg-gray-200 text-gray-600",
-                  )}
-                >
-                  {message.sender === "user" ? (
-                    <User className="w-4 h-4" />
-                  ) : (
-                    <Bot className="w-4 h-4" />
-                  )}
-                </div>
-                <div
-                  className={cn(
-                    "px-3 py-2 rounded-lg text-sm",
-                    message.sender === "user"
-                      ? "bg-primary text-white"
-                      : "bg-white text-gray-800 border border-gray-200",
-                  )}
-                >
-                  <p className="warp-break">{message.text}</p>
-                  <p
-                    className={cn(
-                      "text-[10px] mt-1",
-                      message.sender === "user"
-                        ? "text-white"
-                        : "text-gray-500",
-                    )}
-                  >
-                    {dayjs(message.timestamp).format("HH:mm")}
-                  </p>
-                </div>
-              </div>
-            ))}
-
-            {/* Typing Indicator */}
-            {isTyping && (
-              <div className="flex gap-3 max-w-[80%]">
-                <div className="w-8 h-8 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center shrink-0">
-                  <Bot className="w-4 h-4" />
-                </div>
-                <div className="bg-white text-gray-800 border border-gray-200 px-3 py-2 rounded-lg">
-                  <div className="flex gap-1">
-                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" />
-                    <div
-                      className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
-                      style={{ animationDelay: "0.1s" }}
-                    />
-                    <div
-                      className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
-                      style={{ animationDelay: "0.2s" }}
-                    />
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Input Area */}
-          <div className="p-4 bg-white border-t border-gray-200">
-            <div className="flex gap-2">
-              <Input
-                id="chat-input"
-                type="text"
-                value={inputMessage}
-                onChange={(e) => setInputMessage(e.target.value)}
-                onKeyPress={handleKeyPress}
-                placeholder="Type your message..."
-                disabled={isTyping}
-                className="bg-white! text-black!"
-              />
-              <Button
-                onClick={handleSendMessage}
-                disabled={!inputMessage.trim() || isTyping}
-                className={cn(
-                  "px-3 py-2 rounded-lg transition-colors flex items-center justify-center",
-                  inputMessage.trim() && !isTyping
-                    ? "bg-primary text-white hover:bg-primary/90"
-                    : "bg-gray-200 text-gray-400 cursor-not-allowed",
-                )}
-              >
-                <Send className="w-4 h-4" />
-              </Button>
-            </div>
-          </div>
-        </div>
+    <div
+      role="dialog"
+      aria-label={t("title")}
+      aria-hidden={!isOpen}
+      inert={!isOpen}
+      className={cn(
+        "absolute bottom-full left-1/2 mb-10 w-[min(24rem,calc(100vw-1.5rem))] -translate-x-1/2 origin-bottom transition-[opacity,scale,translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        isOpen ? "visible scale-100 opacity-100" : "invisible translate-y-4 scale-90 opacity-0"
       )}
-    </>
+    >
+      <div className="flex h-[min(34rem,calc(100dvh-11rem))] flex-col overflow-hidden rounded-[1.75rem] border border-black/5 bg-white shadow-[0_24px_60px_-20px_rgba(76,29,149,0.45)] dark:border-white/10 dark:bg-zinc-900">
+        {/* Header */}
+        <div className="flex items-center gap-3 px-5 pt-5 pb-4">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-white">
+            <IconSparkles size={20} stroke={2} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="font-semibold leading-tight text-zinc-900 dark:text-white">{t("title")}</p>
+            <p className="flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
+              <span className="size-1.5 rounded-full bg-emerald-500" />
+              {t("sub")}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onOpenChange(false)}
+            aria-label={t("close")}
+            className="grid size-9 place-items-center rounded-full text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-white/10 dark:hover:text-white"
+          >
+            <IconX size={18} />
+          </button>
+        </div>
+
+        {/* Conversation */}
+        <div
+          ref={scroller}
+          data-lenis-prevent
+          className="flex-1 space-y-4 overflow-y-auto overscroll-contain border-t border-black/5 px-5 py-5 dark:border-white/10"
+        >
+          <div className="rounded-2xl rounded-tl-md bg-primary/[0.07] px-4 py-3 text-sm leading-relaxed text-zinc-800 dark:bg-white/5 dark:text-zinc-100">
+            {t("greeting")}
+          </div>
+
+          {messages.length === 0 && (
+            <div className="space-y-2 pt-1">
+              <p className="text-xs font-medium tracking-wide text-zinc-400 uppercase">{t("try")}</p>
+              {suggestions.map((q) => (
+                <button
+                  key={q}
+                  type="button"
+                  onClick={() => sendMessage(q)}
+                  className="block w-full rounded-2xl border border-primary/15 px-4 py-2.5 text-left text-sm text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white"
+                >
+                  {q}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {messages.map((m) =>
+            m.sender === "user" ? (
+              <div
+                key={m.id}
+                className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-primary px-4 py-2.5 text-sm leading-relaxed text-white"
+              >
+                {m.text}
+              </div>
+            ) : (
+              <div
+                key={m.id}
+                className="max-w-[92%] rounded-2xl rounded-tl-md bg-primary/[0.07] px-4 py-3 text-sm leading-relaxed text-zinc-800 dark:bg-white/5 dark:text-zinc-100"
+              >
+                <RichText text={m.text} />
+              </div>
+            )
+          )}
+
+          {isTyping && (
+            <div
+              aria-label={t("typing")}
+              className="flex w-fit gap-1 rounded-2xl rounded-tl-md bg-primary/[0.07] px-4 py-3.5 dark:bg-white/5"
+            >
+              {[0, 0.15, 0.3].map((d) => (
+                <span
+                  key={d}
+                  className="size-1.5 animate-bounce rounded-full bg-primary/60"
+                  style={{ animationDelay: `${d}s` }}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Composer */}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            sendMessage(input);
+          }}
+          className="p-3"
+        >
+          <div className="flex items-center gap-2 rounded-full border border-black/10 bg-zinc-50 py-1.5 pr-1.5 pl-5 transition-colors focus-within:border-primary dark:border-white/10 dark:bg-white/5">
+            <input
+              ref={field}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder={t("placeholder")}
+              disabled={isTyping}
+              className="min-w-0 flex-1 bg-transparent text-sm text-zinc-900 outline-none placeholder:text-zinc-400 dark:text-white"
+            />
+            <button
+              type="submit"
+              disabled={!input.trim() || isTyping}
+              aria-label={t("send")}
+              className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-white transition-[opacity,scale] hover:scale-105 disabled:scale-100 disabled:opacity-30"
+            >
+              <IconArrowUp size={18} stroke={2.2} />
+            </button>
+          </div>
+        </form>
+      </div>
+
+      {/* Tail pointing down at the Ask AI button */}
+      <span
+        aria-hidden
+        className="absolute -bottom-1.5 left-1/2 size-4 -translate-x-1/2 rotate-45 rounded-sm border-r border-b border-black/5 bg-white dark:border-white/10 dark:bg-zinc-900"
+      />
+    </div>
   );
 }
