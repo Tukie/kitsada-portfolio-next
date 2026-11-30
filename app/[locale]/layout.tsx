@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
-import {
-  Noto_Sans_Thai as NotoSansThai,
-  Noto_Serif_Thai as NotoSerifThai,
-} from "next/font/google";
+import { Noto_Sans_Thai as NotoSansThai } from "next/font/google";
 import "./globals.css";
 import NavBar from "./components/Navbar";
 import BottomNav from "./components/BottomNav";
@@ -11,17 +8,13 @@ import { ThemeProvider } from "./components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { NextIntlClientProvider } from "next-intl";
 
+// The one typeface for the whole site (Thai + Latin): body, headings (`font-display`) and the small
+// mono-style labels (`font-mono`) all point at it through globals.css.
 const notoSansThai = NotoSansThai({
-  weight: ["400", "700"],
+  weight: ["400", "500", "600", "700"],
   subsets: ["thai", "latin"],
   display: "swap",
-});
-
-// Display serif for headings (Thai + Latin), used through the `font-display` utility.
-const notoSerifThai = NotoSerifThai({
-  subsets: ["thai", "latin"],
-  display: "swap",
-  variable: "--font-serif-display",
+  variable: "--font-noto-thai",
 });
 
 export const metadata: Metadata = {
@@ -39,8 +32,8 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${notoSansThai.className} ${notoSerifThai.variable} antialiased`}>
+    <html lang="en" suppressHydrationWarning className={notoSansThai.variable}>
+      <body className={`${notoSansThai.className} antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
           <NextIntlClientProvider>
             <header>
