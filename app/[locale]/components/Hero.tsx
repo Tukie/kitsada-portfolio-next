@@ -64,7 +64,8 @@ export default function Hero() {
         </div>
         {/* Pulled up by its own height so it sits on the shirt at the arch's foot, clear of the face. */}
         <h1 className="hero-name relative z-10 -mt-[1.1em] w-full font-display text-[clamp(2.8rem,9vw,8.5rem)] leading-none font-semibold whitespace-nowrap text-white mix-blend-difference">
-          <span className="block overflow-hidden">
+          {/* The padding gives Thai marks above and below the letters room inside the mask. */}
+          <span className="-my-[0.3em] block overflow-hidden py-[0.3em]">
             <span className="hero-name-inner block">{name}</span>
           </span>
         </h1>

@@ -40,6 +40,8 @@ export default function MotionFx() {
 
     gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
       const split = SplitText.create(el, { type: "words", mask: "words" });
+      // Thai marks sit above and below the line box; give each mask headroom so they aren't clipped.
+      gsap.set(split.masks, { paddingTop: "0.35em", marginTop: "-0.35em", paddingBottom: "0.2em", marginBottom: "-0.2em" });
       gsap.from(split.words, {
         yPercent: 110,
         duration: 1,

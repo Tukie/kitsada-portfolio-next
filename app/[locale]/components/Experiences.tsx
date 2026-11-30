@@ -93,7 +93,7 @@ export default function Experiences() {
             <p data-reveal className="mt-4 font-display text-4xl font-semibold md:text-5xl">{t("title")}</p>
             <div className="exp-duration mt-10 font-display text-5xl leading-[1.05] font-semibold text-primary md:text-6xl">
               {duration.map((d) => (
-                <span key={String(d)} className="block overflow-hidden">
+                <span key={String(d)} className="-my-[0.25em] block overflow-hidden py-[0.25em]">
                   <span className="exp-duration-inner block">{d}</span>
                 </span>
               ))}
