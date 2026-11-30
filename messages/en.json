@@ -9,11 +9,13 @@
     "contact": "Contact"
   },
   "Hero": {
-    "title": "Welcome to my portfolio website",
-    "firstName": "KITSADA",
-    "lastName": "BUTNAM",
     "resume": "Resume",
-    "downloadResume": "Download Resume"
+    "downloadResume": "Download Resume",
+    "name": "Kitsada Butnam",
+    "role": "Full-stack Developer",
+    "location": "Ubon Ratchathani, Thailand",
+    "headline": "I build the web systems teams rely on every day.",
+    "sub": "{years}+ years shipping Vue & PHP in production. Now building with React and Next.js."
   },
   "About": {
     "title": "About Me",

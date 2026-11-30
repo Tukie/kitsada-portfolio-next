@@ -9,11 +9,13 @@
     "contact": "ติดต่อ"
   },
   "Hero": {
-    "title": "ยินดีต้อนรับสู่เว็บไซต์พอร์ตฟอลิโอของฉัน",
-    "firstName": "กฤษดา",
-    "lastName": "บุตนาม",
     "resume": "Resume",
-    "downloadResume": "ดาวน์โหลด Resume"
+    "downloadResume": "ดาวน์โหลด Resume",
+    "name": "กฤษดา บุตนาม",
+    "role": "Full-stack Developer",
+    "location": "อุบลราชธานี, ประเทศไทย",
+    "headline": "ผมสร้างระบบเว็บ ที่ทีมใช้งานจริง ทุกวัน",
+    "sub": "ทำ Vue และ PHP บน production มา {years} ปี+ ตอนนี้กำลังสร้างงานด้วย React และ Next.js"
   },
   "About": {
     "title": "เกี่ยวกับฉัน",

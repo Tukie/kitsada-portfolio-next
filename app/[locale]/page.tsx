@@ -1,6 +1,6 @@
 import About from "./components/About";
 import Experiences from "./components/Experiences";
-import HeroSection from "./components/HeroSection";
+import Hero from "./components/Hero";
 import Skill from "./components/Skill";
 import Project from "./components/Project";
 import Contact from "./components/Contact";
@@ -25,9 +25,7 @@ const SectionWrapper = ({
 export default function Home() {
   return (
     <div className="relative">
-      <SectionWrapper className="pt-30 pb-30">
-        <HeroSection />
-      </SectionWrapper>
+      <Hero />
       <SectionWrapper className="bg-primary" id="about">
         <About />
       </SectionWrapper>
@@ -43,7 +41,6 @@ export default function Home() {
       <SectionWrapper className="bg-primary" id="contact">
         <Contact />
       </SectionWrapper>
-
     </div>
   );
 }

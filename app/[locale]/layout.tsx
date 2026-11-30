@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import { Noto_Sans_Thai as NotoSansThai } from "next/font/google";
+import {
+  Noto_Sans_Thai as NotoSansThai,
+  Noto_Serif_Thai as NotoSerifThai,
+} from "next/font/google";
 import "./globals.css";
 import NavBar from "./components/Navbar";
 import BottomNav from "./components/BottomNav";
@@ -12,6 +15,13 @@ const notoSansThai = NotoSansThai({
   weight: ["400", "700"],
   subsets: ["thai", "latin"],
   display: "swap",
+});
+
+// Display serif for headings (Thai + Latin), used through the `font-display` utility.
+const notoSerifThai = NotoSerifThai({
+  subsets: ["thai", "latin"],
+  display: "swap",
+  variable: "--font-serif-display",
 });
 
 export const metadata: Metadata = {
@@ -30,7 +40,7 @@ export default async function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${notoSansThai.className} antialiased`}>
+      <body className={`${notoSansThai.className} ${notoSerifThai.variable} antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
           <NextIntlClientProvider>
             <header>
