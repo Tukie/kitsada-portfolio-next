@@ -135,5 +135,16 @@
     },
     "credit": "Designed and built by Kitsada Butnam",
     "top": "Back to top"
+  },
+  "AIChat": {
+    "title": "Ask AI",
+    "sub": "Answers from this portfolio",
+    "greeting": "Hello, this is Kitsada's AI assistant. Feel free to ask about his experience and work.",
+    "try": "Try asking",
+    "placeholder": "Ask about experience or projects…",
+    "send": "Send",
+    "close": "Close",
+    "typing": "Typing",
+    "error": "Sorry, something went wrong. Please try again."
   }
 }
