@@ -55,7 +55,7 @@ export default function Hero() {
           reaches the page behind. */}
       <div className="relative flex w-full flex-col items-center">
         <p className="hero-fade font-mono text-xs tracking-[0.25em] text-foreground/50 uppercase">
-          {t("role")} · {t("location")}
+          {t("role")}
         </p>
 
         {/* Arch width also follows screen height, so the whole hero fits in one screen under the header. */}

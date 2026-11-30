@@ -13,35 +13,34 @@
     "downloadResume": "Download Resume",
     "name": "Kitsada Butnam",
     "role": "Full-stack Developer",
-    "location": "Ubon Ratchathani, Thailand",
-    "headline": "I build the web systems teams rely on every day.",
-    "sub": "{years}+ years shipping Vue & PHP in production. Now building with React and Next.js."
+    "headline": "Building web systems that organizations rely on every day.",
+    "sub": "{years}+ years of developing Vue and PHP applications in production, now expanding into React and Next.js."
   },
   "About": {
     "eyebrow": "About",
-    "statement": "{years} years of building systems people use at work every day — from the database to the button they click. Now bringing that to React and Next.js.",
+    "statement": "{years} years of building systems that people rely on in their daily work, from the database to the user interface.",
     "strengths": [
       {
-        "title": "Ship to production",
-        "body": "Full web apps from database to UI with PHP, Vue, Nuxt and MySQL, running for real users."
+        "title": "Production-ready delivery",
+        "body": "Complete web applications, from database to user interface, built with PHP, Vue, Nuxt and MySQL for real users."
       },
       {
-        "title": "Interfaces people can use",
-        "body": "UI built on UX principles with PrimeVue, Bootstrap and Tailwind."
+        "title": "Usable interfaces",
+        "body": "User interfaces designed on UX principles with PrimeVue, Bootstrap and Tailwind CSS."
       },
       {
-        "title": "Leave things documented",
-        "body": "User manuals and step-by-step docs, so users and teammates never get stuck."
+        "title": "Thorough documentation",
+        "body": "User manuals and step-by-step documentation that help users and teammates work smoothly."
       }
     ],
     "educationLabel": "Education",
     "educationValue": "Computer Business, Udon Thani Rajabhat University",
     "educationNote": "GPAX 3.85 · 2023",
-    "yearsLabel": "Years building production systems"
+    "yearsLabel": "Years of production development"
   },
   "Experience": {
     "eyebrow": "Experience",
-    "title": "Where I've worked",
+    "title": "Work experience",
     "totalLabel": "in production web development",
     "years": "{n, plural, one {# year} other {# years}}",
     "months": "{n, plural, one {# month} other {# months}}",
@@ -51,10 +50,10 @@
       "position": "Programmer",
       "period": "Jul 2023 — Present",
       "bullets": [
-        "Build and maintain production web apps end to end with PHP (Leaf), Vue, Nuxt and MySQL.",
-        "Design responsive, easy-to-use interfaces following UX principles.",
-        "Write user manuals and step-by-step docs for users and teammates.",
-        "Keep improving systems after launch: fixes, new features and maintenance."
+        "Develop and maintain production web applications end to end with PHP (Leaf), Vue, Nuxt and MySQL.",
+        "Design responsive, user-friendly interfaces based on UX principles.",
+        "Prepare user manuals and step-by-step documentation for users and the team.",
+        "Continuously maintain and improve systems after launch, including fixes and new features."
       ],
       "stack": [
         "Leaf PHP",
@@ -66,7 +65,7 @@
       ]
     },
     "earlier": {
-      "label": "Earlier",
+      "label": "Previous experience",
       "company": "Bank for Agriculture and Agricultural Cooperatives (BAAC)",
       "position": "Intern",
       "period": "Apr — Jun 2023"
@@ -74,9 +73,9 @@
   },
   "Skill": {
     "eyebrow": "Skills",
-    "title": "Tools I work with",
+    "title": "Tools and technologies",
     "center": "Skills",
-    "hint": "Hover an icon to see the skill and level",
+    "hint": "Hover over an icon to see the skill and proficiency level",
     "beginner": "Beginner",
     "intermediate": "Intermediate",
     "advanced": "Advanced",
@@ -85,13 +84,13 @@
   "Projects": {
     "eyebrow": "Projects",
     "title": "Side projects",
-    "hint": "Scroll to browse",
+    "hint": "Scroll to view the next project",
     "view": "Visit site",
     "items": [
       {
         "title": "Community Learning Center",
         "kind": "Public website",
-        "desc": "One home for Bueng Kan's community learning centers. Visitors can search centers, read news, download documents and rate the site.",
+        "desc": "A single source for Bueng Kan's community learning centers, with center search, news, document downloads and site ratings.",
         "stack": [
           "Next.js"
         ]
@@ -99,7 +98,7 @@
       {
         "title": "Time Attendance System",
         "kind": "Web app",
-        "desc": "Staff clock in and out, request leave and print reports. Admins and staff each get their own view.",
+        "desc": "A system for staff to record working hours, submit leave requests and print reports, with separate permissions for administrators and users.",
         "stack": [
           "PHP",
           "Bootstrap",
@@ -109,29 +108,29 @@
       {
         "title": "MovieHub",
         "kind": "Web app",
-        "desc": "Browse and search movies with IMDb ratings, and keep favorites and a watch-later list.",
+        "desc": "A web application for searching and browsing films with IMDb ratings, including a favorites list and a watch-later list.",
         "stack": [
           "Next.js"
         ]
       }
     ],
-    "more": "More on GitHub",
-    "moreSub": "Code, experiments and work in progress."
+    "more": "More projects on GitHub",
+    "moreSub": "Source code, experiments and work in progress."
   },
   "Contact": {
     "eyebrow": "Contact",
-    "title": "Let's work together.",
-    "sub": "Hiring for a full-stack role, or have a project in mind? Reach me by email or LINE.",
+    "title": "Get in touch.",
+    "sub": "For a full-stack role or a project, please get in touch by email or LINE.",
     "email": "Email",
     "copy": "Copy",
     "copied": "Copied",
     "resume": "Resume",
     "ask": {
-      "title": "Ask my AI assistant",
+      "title": "Ask the AI assistant",
       "questions": [
-        "What has Kitsada built with Vue?",
-        "Which projects use Next.js?",
-        "How long has he worked as a developer?"
+        "What experience does Kitsada have with Vue?",
+        "Which projects were built with Next.js?",
+        "How many years of experience does Kitsada have?"
       ]
     },
     "credit": "Designed and built by Kitsada Butnam",

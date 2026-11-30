@@ -18,9 +18,9 @@ interface Message {
 
 const getInitialMessage = (locale: string) => {
   if (locale === "th") {
-    return "สวัสดี! ผมเป็นผู้ช่วย AI ของคุณ มีอะไรให้ช่วยไหม?";
+    return "สวัสดี ยินดีต้อนรับสู่ผู้ช่วย AI ของกฤษดา สามารถสอบถามข้อมูลเกี่ยวกับประสบการณ์และผลงานได้";
   }
-  return "Hi! I'm your AI assistant. How can I help you today?";
+  return "Hello, this is Kitsada's AI assistant. Feel free to ask about his experience and work.";
 };
 
 // Chat panel only. It is opened from the center button of BottomNav.
