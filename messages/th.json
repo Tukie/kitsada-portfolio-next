@@ -73,11 +73,14 @@
     }
   },
   "Skill": {
-    "title": "ทักษะ",
-    "description": "ข้อมูลเกี่ยวกับทักษะของฉัน",
+    "eyebrow": "ทักษะ",
+    "title": "เครื่องมือที่ผมใช้ทำงาน",
+    "center": "Skills",
+    "hint": "ชี้ที่ไอคอนเพื่อดูชื่อและระดับ",
     "beginner": "เริ่มต้น",
     "intermediate": "ปานกลาง",
-    "advanced": "ขั้นสูง"
+    "advanced": "ขั้นสูง",
+    "skillsCount": "{n} ทักษะ"
   },
   "Projects": {
     "title": "ผลงาน",

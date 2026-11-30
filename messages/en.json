@@ -73,11 +73,14 @@
     }
   },
   "Skill": {
-    "title": "Skills",
-    "description": "Skills and expertise",
+    "eyebrow": "Skills",
+    "title": "Tools I work with",
+    "center": "Skills",
+    "hint": "Hover an icon to see the skill and level",
     "beginner": "Beginner",
     "intermediate": "Intermediate",
-    "advanced": "Advanced"
+    "advanced": "Advanced",
+    "skillsCount": "{n, plural, one {# skill} other {# skills}}"
   },
   "Projects": {
     "title": "Projects",

@@ -28,9 +28,7 @@ export default function Home() {
       <Hero />
       <About />
       <Experiences />
-      <SectionWrapper className="bg-primary" id="skills">
-        <Skill />
-      </SectionWrapper>
+      <Skill />
       <SectionWrapper id="project">
         <Project />
       </SectionWrapper>
