@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { X, Send, Bot, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import dayjs from "dayjs";
 import { useLocale } from "next-intl";
+import { ASK_AI_EVENT } from "@/lib/ask-ai";
 
 interface Message {
   id: string;
@@ -43,12 +44,33 @@ export default function AIChat({
   const [inputMessage, setInputMessage] = useState("");
   const [isTyping, setIsTyping] = useState(false);
 
-  const handleSendMessage = async () => {
-    if (!inputMessage.trim()) return;
+  const focusInput = () => {
+    setTimeout(() => {
+      const input = document.getElementById("chat-input");
+      if (input) {
+        input.focus();
+      }
+    }, 100);
+  };
+
+  const scrollChatToBottom = () => {
+    const chatContainer = document.getElementById("chat-container");
+    if (chatContainer) {
+      setTimeout(() => {
+        chatContainer.scrollTo({
+          top: chatContainer.scrollHeight + 100000,
+          behavior: "smooth",
+        });
+      }, 100);
+    }
+  };
+
+  const sendMessage = async (text: string) => {
+    if (!text.trim() || isTyping) return;
 
     const userMessage: Message = {
       id: dayjs().valueOf().toString(),
-      text: inputMessage,
+      text,
       sender: "user",
       timestamp: dayjs().toDate(),
     };
@@ -64,7 +86,7 @@ export default function AIChat({
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ message: inputMessage }),
+      body: JSON.stringify({ message: text }),
     });
 
     const data = await aiResponse.json();
@@ -84,31 +106,24 @@ export default function AIChat({
     focusInput();
   };
 
+  const handleSendMessage = () => sendMessage(inputMessage);
+
+  // askAI() from elsewhere on the page opens the chat and, with a question, sends it.
+  const onAskAI = useEffectEvent((e: Event) => {
+    onOpenChange(true);
+    const question = (e as CustomEvent<string | undefined>).detail;
+    if (question) sendMessage(question);
+  });
+  useEffect(() => {
+    const handler = (e: Event) => onAskAI(e);
+    window.addEventListener(ASK_AI_EVENT, handler);
+    return () => window.removeEventListener(ASK_AI_EVENT, handler);
+  }, []);
+
   const handleKeyPress = (e: React.KeyboardEvent) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       handleSendMessage();
-    }
-  };
-
-  const focusInput = () => {
-    setTimeout(() => {
-      const input = document.getElementById("chat-input");
-      if (input) {
-        input.focus();
-      }
-    }, 100);
-  };
-
-  const scrollChatToBottom = () => {
-    const chatContainer = document.getElementById("chat-container");
-    if (chatContainer) {
-      setTimeout(() => {
-        chatContainer.scrollTo({
-          top: chatContainer.scrollHeight + 100000,
-          behavior: "smooth",
-        });
-      }, 100);
     }
   };
 

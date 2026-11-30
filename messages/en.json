@@ -119,11 +119,22 @@
     "moreSub": "Code, experiments and work in progress."
   },
   "Contact": {
-    "title": "Contact",
-    "description": "Please fill out the form below to contact me and let me know that you are interested in communication with me",
-    "name": "Name",
+    "eyebrow": "Contact",
+    "title": "Let's work together.",
+    "sub": "Hiring for a full-stack role, or have a project in mind? Reach me by email or LINE.",
     "email": "Email",
-    "message": "Message",
-    "send": "Send"
+    "copy": "Copy",
+    "copied": "Copied",
+    "resume": "Resume",
+    "ask": {
+      "title": "Ask my AI assistant",
+      "questions": [
+        "What has Kitsada built with Vue?",
+        "Which projects use Next.js?",
+        "How long has he worked as a developer?"
+      ]
+    },
+    "credit": "Designed and built by Kitsada Butnam",
+    "top": "Back to top"
   }
 }
