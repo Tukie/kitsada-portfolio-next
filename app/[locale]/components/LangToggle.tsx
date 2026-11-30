@@ -1,29 +1,26 @@
+"use client";
+
+import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
-import { useMounted } from "@/lib/use-mounted";
-import { useRouter } from "next/navigation";
-import { useLocale } from "next-intl";
+import { usePathname, useRouter } from "@/i18n/navigation";
 
+// Shows the current language; clicking switches to the other one and keeps the section hash.
 export default function LangToggle() {
+  const t = useTranslations("Navbar");
   const locale = useLocale();
-  const mounted = useMounted();
+  const pathname = usePathname();
   const router = useRouter();
-
-  const changeLang = () => {
-    router.replace(
-      `/${locale === "en" ? "th" : "en"}${window?.location?.hash || ""}`
-    );
-  };
-
-  if (!mounted) return null;
+  const next = locale === "en" ? "th" : "en";
 
   return (
     <Button
-      onClick={changeLang}
-      className="transition-colors duration-200 bg-primary px-6 text-white"
+      onClick={() => router.replace(`${pathname}${window.location.hash}`, { locale: next })}
+      aria-label={t("switchLang")}
+      className="bg-primary px-6 text-white transition-colors duration-200"
       variant="ghost"
-      size={"icon"}
+      size="icon"
     >
-      {locale === "en" ? "EN" : "TH"}
+      {locale.toUpperCase()}
     </Button>
   );
 }

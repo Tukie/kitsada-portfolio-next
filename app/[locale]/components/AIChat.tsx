@@ -55,9 +55,12 @@ function RichText({ text }: { text: string }) {
 export default function AIChat({
   isOpen,
   onOpenChange,
+  returnFocus,
 }: {
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
+  /** Where focus goes when the panel closes itself (the Ask AI button). */
+  returnFocus?: () => void;
 }) {
   const t = useTranslations("AIChat");
   const suggestions = useTranslations("Contact").raw("ask.questions") as string[];
@@ -67,6 +70,14 @@ export default function AIChat({
   const [isTyping, setIsTyping] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLInputElement>(null);
+  // Read synchronously, so two sends in the same tick can't both get through.
+  const busy = useRef(false);
+  const nextId = useRef(0);
+
+  const close = () => {
+    onOpenChange(false);
+    returnFocus?.();
+  };
 
   const scrollToBottom = () =>
     requestAnimationFrame(() =>
@@ -74,10 +85,12 @@ export default function AIChat({
     );
 
   const sendMessage = async (text: string) => {
-    if (!text.trim() || isTyping) return;
-    setMessages((prev) => [...prev, { id: Date.now(), text: text.trim(), sender: "user" }]);
+    if (!text.trim() || busy.current) return;
+    busy.current = true;
+    setMessages((prev) => [...prev, { id: nextId.current++, text: text.trim(), sender: "user" }]);
     setInput("");
     setIsTyping(true);
+    field.current?.focus();
     scrollToBottom();
 
     let reply: string;
@@ -93,17 +106,20 @@ export default function AIChat({
       reply = t("error");
     }
 
-    setMessages((prev) => [...prev, { id: Date.now(), text: reply, sender: "ai" }]);
+    setMessages((prev) => [...prev, { id: nextId.current++, text: reply, sender: "ai" }]);
     setIsTyping(false);
+    busy.current = false;
     scrollToBottom();
-    field.current?.focus();
   };
 
   // askAI() from elsewhere on the page opens the chat and, with a question, sends it.
   const onAskAI = useEffectEvent((e: Event) => {
     onOpenChange(true);
     const question = (e as CustomEvent<string | undefined>).detail;
-    if (question) sendMessage(question);
+    if (!question) return;
+    // Still answering: leave the question in the field rather than dropping it.
+    if (busy.current) setInput(question);
+    else sendMessage(question);
   });
   useEffect(() => {
     const handler = (e: Event) => onAskAI(e);
@@ -113,7 +129,7 @@ export default function AIChat({
 
   // Focus the field on open; Escape closes.
   const onKey = useEffectEvent((e: KeyboardEvent) => {
-    if (e.key === "Escape") onOpenChange(false);
+    if (e.key === "Escape") close();
   });
   useEffect(() => {
     if (!isOpen) return;
@@ -152,7 +168,7 @@ export default function AIChat({
           </div>
           <button
             type="button"
-            onClick={() => onOpenChange(false)}
+            onClick={close}
             aria-label={t("close")}
             className="grid size-9 place-items-center rounded-full text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-white/10 dark:hover:text-white"
           >
@@ -163,6 +179,8 @@ export default function AIChat({
         {/* Conversation */}
         <div
           ref={scroller}
+          role="log"
+          aria-live="polite"
           data-lenis-prevent
           className="flex-1 space-y-4 overflow-y-auto overscroll-contain border-t border-black/5 px-5 py-5 dark:border-white/10"
         >
@@ -206,13 +224,14 @@ export default function AIChat({
 
           {isTyping && (
             <div
+              role="status"
               aria-label={t("typing")}
               className="flex w-fit gap-1 rounded-2xl rounded-tl-md bg-primary/[0.07] px-4 py-3.5 dark:bg-white/5"
             >
               {[0, 0.15, 0.3].map((d) => (
                 <span
                   key={d}
-                  className="size-1.5 animate-bounce rounded-full bg-primary/60"
+                  className="size-1.5 rounded-full motion-safe:animate-bounce bg-primary/60"
                   style={{ animationDelay: `${d}s` }}
                 />
               ))}
@@ -234,7 +253,9 @@ export default function AIChat({
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder={t("placeholder")}
-              disabled={isTyping}
+              aria-label={t("placeholder")}
+              // readOnly, not disabled: a disabled field drops focus while the answer loads.
+              readOnly={isTyping}
               className="min-w-0 flex-1 bg-transparent text-sm text-zinc-900 outline-none placeholder:text-zinc-400 dark:text-white"
             />
             <button

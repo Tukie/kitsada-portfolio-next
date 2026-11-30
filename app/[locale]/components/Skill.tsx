@@ -32,10 +32,10 @@ const arcPath = (r: number, from: number, to: number) => {
   return `M ${a.x} ${a.y} A ${r} ${r} 0 ${to - from > 180 ? 1 : 0} 1 ${b.x} ${b.y}`;
 };
 
-// Filled ring slice between two radii.
+// Box units (0–1000) to a CSS percentage, for placing HTML over the SVG.
 const pct = (v: number) => `${v / 10}%`;
 
-type RadialLeaf = SkillItem & { deg: number; from: number; to: number };
+type RadialLeaf = SkillItem & { deg: number };
 type RadialGroup = Group & { index: number; from: number; to: number; mid: number; leaves: RadialLeaf[] };
 
 // Each group gets a slice weighted by its skill count (+extra so small groups still have room);
@@ -54,15 +54,13 @@ function radialGroups(order: string[], { extra = 2, pad = 5 } = {}): RadialGroup
     const step = (span - pad * 2) / n;
     const leaves = g.skills.map((s, i) => {
       const a = from + pad + step * i;
-      return { ...s, from: a, to: a + step, deg: n === 1 ? (from + to) / 2 : a + step / 2 };
+      return { ...s, deg: n === 1 ? (from + to) / 2 : a + step / 2 };
     });
     return { ...g, index, from, to, mid: (from + to) / 2, leaves };
   });
 }
 
 type Active = { name: string; level?: Level; color: string; group: string } | null;
-
-// The label in the middle of the ring: "Skills", or the hovered skill / group.
 
 const RING_R = 130;
 const HUB_R = 235;
@@ -139,17 +137,16 @@ export default function Skill() {
             <span className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: pct(g.hub.x), top: pct(g.hub.y) }}>
               <span className={`mm-hub-${i} flex items-center gap-1.5 rounded-full bg-background px-2 py-0.5 text-sm font-semibold whitespace-nowrap`}>
                 <span className="size-2 rounded-full" style={{ backgroundColor: g.color }} />
-                {g.name}
+                {t(`groups.${g.name}`)}
               </span>
             </span>
 
             {g.nodes.map((n) => (
-              <button
+              // Hover-only and inside an aria-hidden tree: a plain span, so it never takes focus.
+              <span
                 key={n.name}
-                type="button"
-                tabIndex={-1}
-                onMouseEnter={() => setActive({ name: n.name, level: n.level, color: g.color, group: g.name })}
-                onMouseLeave={() => setActive(null)}
+                onPointerEnter={() => setActive({ name: n.name, level: n.level, color: g.color, group: t(`groups.${g.name}`) })}
+                onPointerLeave={() => setActive(null)}
                 className="group/n pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2"
                 style={{ left: pct(n.pos.x), top: pct(n.pos.y) }}
               >
@@ -174,7 +171,7 @@ export default function Skill() {
                     <LevelDots level={n.level} color={g.color} />
                   </span>
                 </span>
-              </button>
+              </span>
             ))}
           </div>
         ))}
@@ -188,11 +185,11 @@ export default function Skill() {
 }
 
 // The label in the middle of the ring: "Skills", or the hovered skill / group.
-function RadialCenter({ active, className, width = "26%" }: { active: Active; className?: string; width?: string }) {
+function RadialCenter({ active, width = "26%" }: { active: Active; width?: string }) {
   const t = useTranslations("Skill");
   return (
     <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style={{ width }}>
-      <div className={cn("rd-center flex flex-col items-center text-center", className)}>
+      <div className="rd-center flex flex-col items-center text-center">
         {active ? (
           <>
             <p className="font-display text-2xl leading-tight font-semibold lg:text-3xl">{active.name}</p>
@@ -210,19 +207,19 @@ function RadialCenter({ active, className, width = "26%" }: { active: Active; cl
     </div>
   );
 }
-function SkillHeader({ className }: { className?: string }) {
+function SkillHeader() {
   const t = useTranslations("Skill");
   return (
-    <div className={className}>
+    <div>
       <h2 className="font-mono text-xs tracking-[0.25em] text-foreground/50 uppercase">03 — {t("eyebrow")}</h2>
       <p data-reveal className="mt-4 font-display text-4xl font-semibold md:text-5xl">{t("title")}</p>
     </div>
   );
 }
 // 1–3 dots for the level, in the group's color.
-function LevelDots({ level, color, className }: { level: Level; color: string; className?: string }) {
+function LevelDots({ level, color }: { level: Level; color: string }) {
   return (
-    <span className={cn("flex items-center gap-1", className)}>
+    <span className="flex items-center gap-1">
       {[0, 1, 2].map((d) => (
         <span
           key={d}
@@ -240,23 +237,23 @@ function SkillsSrList() {
     <ul className="sr-only">
       {GROUPS.map((g) => (
         <li key={g.name}>
-          {g.name}: {g.skills.map((s) => `${s.name} (${t(s.level)})`).join(", ")}
+          {t(`groups.${g.name}`)}: {g.skills.map((s) => `${s.name} (${t(s.level)})`).join(", ")}
         </li>
       ))}
     </ul>
   );
 }
 // Below md the radial variants are too small, so they all fall back to one card per group.
-function MobileSkillCards({ className }: { className?: string }) {
+function MobileSkillCards() {
   const t = useTranslations("Skill");
   return (
-    <div aria-hidden data-stagger className={cn("mt-10 grid gap-4 md:hidden", className)}>
+    <div aria-hidden data-stagger className="mt-10 grid gap-4 md:hidden">
       {GROUPS.map((g) => (
         <div key={g.name} className="fx-card rounded-[1.75rem] border border-black/5 bg-white p-6 dark:border-white/10 dark:bg-zinc-900">
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-2 font-mono text-xs font-medium tracking-[0.15em] uppercase">
               <span className="size-2.5 rounded-full" style={{ backgroundColor: g.color }} />
-              {g.name}
+              {t(`groups.${g.name}`)}
             </span>
             <span className="text-xs text-foreground/45">{t("skillsCount", { n: g.skills.length })}</span>
           </div>

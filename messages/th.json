@@ -1,12 +1,20 @@
 {
+  "Metadata": {
+    "title": "กฤษดา บุตนาม · Full-stack Developer",
+    "description": "พอร์ตโฟลิโอของกฤษดา บุตนาม Full-stack Developer ประสบการณ์ 3 ปี ในการพัฒนาระบบเว็บที่ใช้งานจริงด้วย Vue, Nuxt, PHP และ MySQL และกำลังต่อยอดสู่ React และ Next.js"
+  },
   "Navbar": {
     "name": "กฤษดา",
     "about": "เกี่ยวกับ",
     "experience": "ประสบการณ์",
-    "skills": "ทักษะ",
     "projects": "ผลงาน",
     "ai": "ถาม AI",
-    "contact": "ติดต่อ"
+    "contact": "ติดต่อ",
+    "themeDark": "เปลี่ยนเป็นโหมดมืด",
+    "themeLight": "เปลี่ยนเป็นโหมดสว่าง",
+    "switchLang": "Switch to English",
+    "github": "GitHub",
+    "sections": "ส่วนต่างๆ ของหน้า"
   },
   "Hero": {
     "resume": "Resume",
@@ -14,7 +22,8 @@
     "name": "กฤษดา บุตนาม",
     "role": "Full-stack Developer",
     "headline": "พัฒนาระบบเว็บแอปพลิเคชัน ที่องค์กรใช้งานจริงทุกวัน",
-    "sub": "มีประสบการณ์พัฒนาระบบด้วย Vue และ PHP บน production กว่า {years} ปี และกำลังต่อยอดสู่ React และ Next.js"
+    "sub": "มีประสบการณ์พัฒนาระบบด้วย Vue และ PHP บน production กว่า {years} ปี และกำลังต่อยอดสู่ React และ Next.js",
+    "resumeChoose": "เลือกภาษาของเรซูเม่"
   },
   "About": {
     "eyebrow": "เกี่ยวกับ",
@@ -79,7 +88,15 @@
     "beginner": "เริ่มต้น",
     "intermediate": "ปานกลาง",
     "advanced": "ขั้นสูง",
-    "skillsCount": "{n} ทักษะ"
+    "skillsCount": "{n} ทักษะ",
+    "groups": {
+      "Languages": "ภาษาโปรแกรม",
+      "Frontend": "Frontend",
+      "Backend": "Backend",
+      "Mobile": "Mobile",
+      "Database": "ฐานข้อมูล",
+      "Other": "อื่นๆ"
+    }
   },
   "Projects": {
     "eyebrow": "ผลงาน",
@@ -134,7 +151,8 @@
       ]
     },
     "credit": "ออกแบบและพัฒนาโดย กฤษดา บุตนาม",
-    "top": "กลับขึ้นด้านบน"
+    "top": "กลับขึ้นด้านบน",
+    "askCaption": "ถาม AI"
   },
   "AIChat": {
     "title": "ถาม AI",

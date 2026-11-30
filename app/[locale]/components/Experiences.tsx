@@ -3,28 +3,22 @@
 // Experience — sticky timeline. Left: heading and total time in work, pinned with CSS sticky.
 // Right: the current job as a card (a line runs down the bullets as you scroll and each bullet
 // lights up as the line reaches it; stack chips pop in), then the internship as a one-line card.
-import dayjs from "dayjs";
 import { useRef } from "react";
 import { useTranslations } from "next-intl";
 import { IconBriefcase } from "@tabler/icons-react";
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 
-const WORK_START = "2023-07-10";
-
 type Job = { company: string; position: string; period: string; bullets: string[]; stack: string[] };
 
 const card =
   "exp-card fx-card rounded-[1.75rem] border border-black/5 bg-white p-7 dark:border-white/10 dark:bg-zinc-900 md:p-10";
 
-export default function Experiences() {
+export default function Experiences({ years, months }: { years: number; months: number }) {
   const root = useRef<HTMLElement>(null);
   const t = useTranslations("Experience");
   const job = t.raw("job") as Job;
 
-  const start = dayjs(WORK_START);
-  const years = dayjs().diff(start, "year");
-  const months = dayjs().diff(start.add(years, "year"), "month");
   const duration = [years && t("years", { n: years }), months && t("months", { n: months })].filter(Boolean);
 
   useGSAP(
@@ -111,7 +105,7 @@ export default function Experiences() {
               </div>
               <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
                 <span className="relative flex size-2">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60" />
+                  <span className="absolute inline-flex size-full motion-safe:animate-ping rounded-full bg-primary opacity-60" />
                   <span className="relative inline-flex size-2 rounded-full bg-primary" />
                 </span>
                 {t("now")}

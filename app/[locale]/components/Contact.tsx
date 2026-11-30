@@ -3,7 +3,7 @@
 // Contact — the closing panel, an editorial index on the brand purple. The headline inks in word
 // by word as you scroll; on the right, a numbered list (01 Email, 02 LINE, 03 Resume, 04 Ask AI).
 // Hovering a row sweeps white across it. The AI questions open the chat with that question sent.
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useLenis } from "lenis/react";
 import { IconArrowUp, IconArrowUpRight, IconCheck, IconCopy, IconDownload } from "@tabler/icons-react";
@@ -29,7 +29,7 @@ const value = "mt-2 block font-display text-2xl font-semibold md:text-4xl";
 const pill =
   "inline-flex items-center gap-2 rounded-full border border-white/30 text-sm transition-colors group-hover:border-primary/30 hover:bg-primary hover:text-white";
 
-export default function Contact() {
+export default function Contact({ year }: { year: number }) {
   const root = useRef<HTMLElement>(null);
   const t = useTranslations("Contact");
   const questions = t.raw("ask.questions") as string[];
@@ -132,7 +132,7 @@ export default function Contact() {
               <span aria-hidden className={sweep} />
               <Num n="04" />
               <button type="button" onClick={() => askAI()} className="min-w-0 flex-1 text-left">
-                <span className={`block ${caption}`}>Ask AI</span>
+                <span className={`block ${caption}`}>{t("askCaption")}</span>
                 <span className={value}>{t("ask.title")}</span>
               </button>
               <IconArrowUpRight size={28} className="mt-1 shrink-0 transition-transform group-hover:rotate-45" />
@@ -155,7 +155,7 @@ export default function Contact() {
 
         <footer className="mt-24 flex flex-col gap-4 border-t border-white/15 pt-6 text-sm text-white/60 md:flex-row md:items-center md:justify-between">
           <p>
-            © {new Date().getFullYear()} · {t("credit")}
+            © {year} · {t("credit")}
           </p>
           <button
             type="button"
@@ -177,10 +177,19 @@ function Num({ n }: { n: string }) {
 
 function CopyButton({ label, copiedLabel }: { label: string; copiedLabel: string }) {
   const [copied, setCopied] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
   const copy = async () => {
-    await navigator.clipboard.writeText(EMAIL);
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+    } catch {
+      // No clipboard access (permissions or an insecure page): open the mail app instead.
+      window.location.href = `mailto:${EMAIL}`;
+      return;
+    }
     setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setCopied(false), 1800);
   };
   return (
     <button type="button" onClick={copy} aria-label={copied ? copiedLabel : `${label} ${EMAIL}`} className={`${pill} mt-1 shrink-0 p-2.5`}>
