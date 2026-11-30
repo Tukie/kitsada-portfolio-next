@@ -29,7 +29,7 @@ export default function NavBar() {
           >
             <Image
               src="/github.png"
-              alt="github"
+              alt={t("github")}
               width={24}
               height={24}
               className="rounded-full bg-white"

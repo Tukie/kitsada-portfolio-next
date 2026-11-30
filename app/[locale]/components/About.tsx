@@ -7,14 +7,12 @@
 // - strengths / education: the icon pops in, then the text lines rise
 // Hover lifts a card and gives each icon a small move of its own.
 // Contact details live in the Contact section, not here.
-import dayjs from "dayjs";
 import { useRef } from "react";
 import { useTranslations } from "next-intl";
 import { IconFileText, IconLayout, IconRocket, IconSchool } from "@tabler/icons-react";
 import { gsap, prefersReducedMotion, SplitText, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 
-const WORK_START = "2023-07-10";
 
 // One icon per strength, each with its own hover move.
 const STRENGTH_ICONS = [
@@ -30,10 +28,9 @@ const card =
 const iconWrap =
   "about-pop grid size-11 shrink-0 place-items-center rounded-full bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white";
 
-export default function About() {
+export default function About({ years }: { years: number }) {
   const root = useRef<HTMLElement>(null);
   const t = useTranslations("About");
-  const years = dayjs().diff(dayjs(WORK_START), "year");
   const strengths = t.raw("strengths") as Strength[];
 
   useGSAP(

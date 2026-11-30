@@ -35,27 +35,21 @@ export default function DownloadResume({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{t("downloadResume")}</DialogTitle>
-          <DialogDescription className="p-5 flex gap-7 items-center justify-center">
+          <DialogDescription>{t("resumeChoose")}</DialogDescription>
+        </DialogHeader>
+        <div className="flex items-center justify-center gap-7 p-5">
+          {(["en", "th"] as const).map((lang) => (
             <Button
-              className="font-semibold w-1/2 p-7"
-              variant={"default"}
-              size={"lg"}
-              onClick={() => onDownloadResume("en")}
+              key={lang}
+              className="w-1/2 p-7 font-semibold"
+              size="lg"
+              onClick={() => onDownloadResume(lang)}
             >
               <IconDownload size={24} />
-              <span className="text-lg">EN</span>
+              <span className="text-lg">{lang.toUpperCase()}</span>
             </Button>
-            <Button
-              className="font-semibold w-1/2 p-7"
-              variant={"default"}
-              size={"lg"}
-              onClick={() => onDownloadResume("th")}
-            >
-              <IconDownload size={7024} />
-              <span className="text-lg">TH</span>
-            </Button>
-          </DialogDescription>
-        </DialogHeader>
+          ))}
+        </div>
       </DialogContent>
     </Dialog>
   );
