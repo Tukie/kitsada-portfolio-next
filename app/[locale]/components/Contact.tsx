@@ -28,7 +28,7 @@ export default function Contact() {
 
   const schema = z.object({
     name: z.string().min(1, "กรุณากรอกชื่อ"),
-    email: z.string().email("กรุณากรอกอีเมล"),
+    email: z.email("กรุณากรอกอีเมล"),
     message: z.string().min(1, "กรุณากรอกข้อความ"),
   });
 
@@ -48,13 +48,13 @@ export default function Contact() {
     const { success, error } = schema.safeParse(form);
 
     if (!success) {
-      const { errors } = error;
+      const { issues } = error;
       const storedErrors = {
         name: "",
         email: "",
         message: "",
       };
-      errors.forEach((error) => {
+      issues.forEach((error) => {
         storedErrors[error.path[0] as keyof typeof storedErrors] =
           error.message;
       });
